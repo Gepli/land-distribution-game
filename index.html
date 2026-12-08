@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nevenincs király földosztása</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="start-screen">
+            <h1>Nevenincs király földosztása</h1>
+            
+            <form id="player-form">
+                <div class="form-group">
+                    <label for="player-name">Játékos neve:</label>
+                    <input type="text" id="player-name" placeholder="Add meg a neved..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Nehézségi szint:</label>
+                    <select id="difficulty">
+                        <option value="easy">Könnyű (5x5)</option>
+                        <option value="medium">Közepes (7x7)</option>
+                        <option value="hard">Nehéz (10x10)</option>
+                    </select>
+                </div>
+
+                <div class="button-container">
+                    <button type="button" id="button-start">Játék indítása</button>
+                    <button type="button" id="button-load">Elmentett játék betöltése</button>
+                    <button type="button" id="button-leaderboard">Ranglista</button>
+                    <button type="button" id="button-rules">Játékszabályok</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="load-screen" class="hidden">
+            <h2>Elmentett játékok betöltése</h2>
+
+            <div id="load-games">
+                <p>Nincs elmentett játékállás.</p>
+            </div>
+
+            <div class="controls">
+                <button type="button" class="back">Vissza a főmenübe</button>
+            </div>
+        </div>
+
+        <div id="leaderboard-screen" class="hidden">
+            <h2>A király dicsőségkönyve</h2>
+
+            <div class="leaderboard-tabs" id="leaderboard-tabs">
+                <button type="button" data-difficulty="easy">Könnyű (5x5)</button>
+                <button type="button" data-difficulty="medium">Közepes (7x7)</button>
+                <button type="button" data-difficulty="hard">Nehéz (10x10)</button>
+            </div>
+
+            <div id="leaderboard">
+                <p>Nincs befejezett játék.</p>
+            </div>
+
+            <div class="controls">
+                <button type="button" class="back">Vissza a főmenübe</button>
+            </div>
+        </div>
+
+        <div id="rules-screen" class="hidden">
+            <h2>Játékszabályok</h2>
+
+            <div>
+                <ul>
+                    <li>Bal kattintással állíthatsz egy mezőt üres és fal között.</li>
+                    <li>Jobb kattintással állíthatsz egy mezőt üres és megjelölt (zászlós) között</li>
+                    <li>Győzelmi feltételek:
+                        <ul>
+                            <li>Megfelelő birtokméret: minden házhoz pontosan annyi mező tartozik, amekkora szám a házon szerepel. A ház saját mezője is beleszámít a birtok méretébe.</li>
+                            <li>Egybefüggő birtokok: minden birtok mezői vízszintesen vagy függőlegesen kapcsolódnak egymáshoz. Az átlós érintkezés nem számít összeköttetésnek.</li>
+                            <li>Egy ház birtokonként: minden birtokon pontosan egy ház található. Két ház nem tartozhat ugyanahhoz az összefüggő területhez.</li>
+                            <li>Elkülönített birtokok: különböző birtokok nem érintkezhetnek egymással vízszintesen vagy függőlegesen, közöttük falnak kell húzódnia. De: sarkukkal érintkezhetnek!</li>
+                            <li>Összefüggő falrendszer: minden falnak kapcsolódnia kell a többi falhoz vízszintes vagy függőleges irányban, vagyis a falaknak egyetlen összefüggő hálózatot kell alkotniuk.</li>
+                            <li>Nincsenek "tömör" faltömbök: a falak nem foglalhatnak el teljes egészében egyetlen 2x2-es területet sem.</li>
+                            <li>Minden mező állapota eldöntött: minden mező ház, fal, vagy megjelölt (zászló)</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="controls">
+                <button type="button" class="back">Vissza a főmenübe</button>
+            </div>
+        </div>
+
+        <div id="game-screen" class="hidden">
+            <h2>Nevenincs király földosztása</h2>
+
+            <p><b>Játékos:</b> <span id="player-name-display"></span></p>
+            <p><b>Pálya nehézsége:</b> <span id="difficulty-display"></span></p>
+
+            <div class="board-container">
+                <table class="game-board" id="board"></table>
+            </div>
+
+            <div class="timer" id="timer">00:00</div>
+
+            <div id="win-message" class="win-message hidden">
+                <h2>Győztél!</h2>
+            </div>
+
+            <div class="controls">
+                <button type="button" id="button-save">Játék mentése</button>
+                <button type="button" class="back">Vissza a főmenübe</button>
+            </div>
+        </div>
+
+
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
